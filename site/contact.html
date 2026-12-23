@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Sesson Strategic Solutions LLC</title>
+  <meta name="description" content="Request a consultation with Sesson Strategic Solutions LLC for military training, Section 508 compliance, or professional seminars." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Sesson Strategic Solutions LLC Home">
+        <span class="brand-mark" aria-hidden="true">S3</span>
+        <span class="brand-text">
+          <span class="brand-name">Sesson Strategic Solutions</span>
+          <span class="brand-tag">Veteran-Owned Consulting</span>
+        </span>
+      </a>
+
+      <button type="button" id="mobileMenuToggle" class="menu-toggle" aria-expanded="false" aria-controls="mainNav" aria-label="Toggle navigation menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+
+      <nav id="mainNav" class="main-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="contact.html" class="nav-link" aria-current="page">Contact</a></li>
+        </ul>
+        <a href="contact.html" class="btn btn--gold">Request Consultation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section section--navy" aria-labelledby="contact-heading">
+      <div class="container">
+        <span class="eyebrow" style="color: var(--color-gold);">Contact Us</span>
+        <h1 id="contact-heading" style="color: var(--color-white);">Request a Consultation</h1>
+        <hr class="gold-rule" />
+        <p style="max-width: 700px; font-size: 1.125rem;">
+          Speak with our team regarding military training, Section 508 compliance reviews, or executive seminars.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--gray" aria-label="Consultation Request Form and Direct Contact">
+      <div class="container form-grid">
+        <!-- Contact Form (Wix Velo IDs preserved) -->
+        <div class="form-card">
+          <h2>Consultation Inquiry</h2>
+          <p>Fields marked with <span class="required-mark" aria-hidden="true">*</span><span class="sr-only">an asterisk</span> are required.</p>
+
+          <div id="formStatusBanner" class="status-banner" role="status" aria-live="polite"></div>
+
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="inputName" class="form-label">Full Name <span class="required-mark" aria-hidden="true">*</span></label>
+                <input type="text" id="inputName" name="name" class="form-control" autocomplete="name" required aria-describedby="errorName" />
+                <div id="errorName" class="field-error">Please enter your full name.</div>
+              </div>
+
+              <div class="form-group">
+                <label for="inputOrg" class="form-label">Organization / Agency <span class="required-mark" aria-hidden="true">*</span></label>
+                <input type="text" id="inputOrg" name="organization" class="form-control" autocomplete="organization" required aria-describedby="errorOrg" />
+                <div id="errorOrg" class="field-error">Please enter your organization or agency.</div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="inputEmail" class="form-label">Work Email <span class="required-mark" aria-hidden="true">*</span></label>
+                <input type="email" id="inputEmail" name="email" class="form-control" autocomplete="email" required aria-describedby="errorEmail" />
+                <div id="errorEmail" class="field-error">Please enter a valid work email address.</div>
+              </div>
+
+              <div class="form-group">
+                <label for="inputPhone" class="form-label">Phone Number</label>
+                <input type="tel" id="inputPhone" name="phone" class="form-control" autocomplete="tel" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="dropdownService" class="form-label">Service Interest <span class="required-mark" aria-hidden="true">*</span></label>
+              <select id="dropdownService" name="service" class="form-control" required aria-describedby="errorService">
+                <option value="">-- Select a Service Area --</option>
+                <option value="Military Training">Military Training</option>
+                <option value="Section 508 Compliance">Section 508 Compliance</option>
+                <option value="Professional Seminars">Professional Seminars</option>
+                <option value="Workforce Development">Workforce Development</option>
+                <option value="General / Contracting Inquiry">General / Contracting Inquiry</option>
+              </select>
+              <div id="errorService" class="field-error">Please select a service interest.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="inputMessage" class="form-label">Project / Inquiry Details <span class="required-mark" aria-hidden="true">*</span></label>
+              <textarea id="inputMessage" name="message" class="form-control" required aria-describedby="errorMessage"></textarea>
+              <div id="errorMessage" class="field-error">Please provide a brief description of your needs.</div>
+            </div>
+
+            <div class="checkbox-group">
+              <input type="checkbox" id="checkboxConsent" name="consent" required aria-describedby="errorConsent" />
+              <div>
+                <label for="checkboxConsent" style="font-size: 0.875rem; color: var(--color-text-secondary);">
+                  I consent to Sesson Strategic Solutions LLC collecting and using my submitted information to respond to this inquiry. <span class="required-mark" aria-hidden="true">*</span>
+                </label>
+                <div id="errorConsent" class="field-error">You must consent before submitting.</div>
+              </div>
+            </div>
+
+            <button type="submit" id="btnSubmitConsultation" class="btn btn--gold">Request Consultation</button>
+          </form>
+        </div>
+
+        <!-- Direct Contact Sidebar -->
+        <aside class="card">
+          <div>
+            <h2>Direct Contact</h2>
+            <hr class="gold-rule" />
+            <p><strong>Phone:</strong><br /><a href="tel:+919865433450">(+91) 9865433450</a></p>
+            <p><strong>Email:</strong><br /><a href="mailto:info@sessonstrategic.com">[PLACEHOLDER: info@sessonstrategic.com]</a></p>
+            <p><strong>Business Hours:</strong><br />Monday – Friday, 8:00 AM – 5:00 PM EST</p>
+            <p><strong>SAM.gov / CAGE / UEI:</strong><br />[PLACEHOLDER: Insert UEI &amp; CAGE Code]</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>Sesson Strategic Solutions LLC</h2>
+          <p><strong>Mission-Focused. Results-Driven.</strong></p>
+          <p>A Veteran-Owned Business providing military training, leadership development, Section 508 compliance, and professional seminars.</p>
+        </div>
+        <div>
+          <h3>Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <p>Email: <a href="mailto:info@sessonstrategic.com">[PLACEHOLDER: info@sessonstrategic.com]</a></p>
+          <p>Phone: <a href="tel:+919865433450">(+91) 9865433450</a></p>
+          <p>Location: Chennai, Tamil Nadu</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Sesson Strategic Solutions LLC. All rights reserved.</span>
+        <span>Veteran-Owned Small Business</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

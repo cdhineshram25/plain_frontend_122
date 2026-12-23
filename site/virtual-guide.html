@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesson virtual guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1F3A;--blue:#004E92;--blue-hover:#003A6E;--gold:#C89B3C;--gold-hover:#D9AE4F;
+  --gray:#F3F5F7;--border:#D5DCE6;--text:#1F2933;
+  /* suit colors: changed by the swatches, or edit the defaults here */
+  --suit:#0B1F3A;--lapel:#16335C;--sleeve:#102A4D;--pants:#081730;
+  --skin:#D9A57B;--hair:#2A1F1A;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent;font-family:'Open Sans',Arial,sans-serif;color:var(--text)}
+.guide{width:min(100%,340px);margin:0 auto;padding:8px 8px 16px;display:flex;flex-direction:column;align-items:center}
+.zone{height:190px;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.bubble{position:relative;width:100%;max-width:300px;margin-bottom:10px;padding:12px 14px;background:#fff;border:1.5px solid var(--navy);border-radius:14px;box-shadow:0 6px 18px rgba(11,31,58,.12)}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;background:#fff;border-right:1.5px solid var(--navy);border-bottom:1.5px solid var(--navy);transform:translateX(-50%) rotate(45deg)}
+.bubble p{margin:0;font-size:14px;line-height:1.5}
+.title{margin:0 0 10px;font:600 15px/1.3 Montserrat,Arial,sans-serif;color:var(--navy)}
+.menu{display:none;flex-direction:column;gap:8px}
+.open .menu{display:flex}
+.open .hint{display:none}
+.b{display:block;padding:10px 12px;text-align:center;text-decoration:none;font:600 14px/1.2 'Open Sans',Arial,sans-serif;border:2px solid transparent;border-radius:4px}
+.b.gold{background:var(--gold);color:var(--navy)}.b.gold:hover{background:var(--gold-hover)}
+.b.blue{background:var(--blue);color:#fff}.b.blue:hover{background:var(--blue-hover)}
+.b.line{background:#fff;color:var(--blue);border-color:var(--blue)}.b.line:hover{background:var(--gray)}
+.x{align-self:flex-end;padding:2px 4px;background:none;border:0;color:var(--text);font:600 13px 'Open Sans',Arial,sans-serif;text-decoration:underline;cursor:pointer}
+.b:focus-visible,.x:focus-visible,.sw:focus-visible,.officer:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.officer{display:block;width:240px;padding:0;background:none;border:0;border-radius:16px;cursor:pointer}
+.officer svg{display:block;width:100%;height:auto;overflow:visible}
+.sws{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px}
+.sw{width:28px;height:28px;padding:0;background:var(--c);border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px var(--border);cursor:pointer}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--navy)}
+
+/* character */
+.sk{fill:var(--skin)}.hr{fill:var(--hair)}.suit{fill:var(--suit)}.lap{fill:var(--lapel)}
+.slv{fill:var(--sleeve)}.slvl{stroke:var(--sleeve)}.pnt{fill:var(--pants)}.skl{stroke:var(--skin)}
+.bob{animation:bob 3.6s ease-in-out infinite}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}
+.pupil{transition:transform .08s linear}
+.head{transform-origin:150px 118px;transition:transform .2s ease}
+.arm-r,.wig{transform-origin:190px 158px}
+.arm-r{transition:transform .5s cubic-bezier(.3,1.3,.5,1)}
+.officer.waving .arm-r,.officer:hover .arm-r,.officer:focus-visible .arm-r{transform:rotate(-145deg)}
+.officer.waving .wig,.officer:hover .wig,.officer:focus-visible .wig{animation:wig .7s ease-in-out infinite}
+.mo{display:none;transform-box:fill-box;transform-origin:center}
+.talk .mc{display:none}.talk .mo{display:inline;animation:talk .22s ease-in-out infinite alternate}
+.ck{stroke-dasharray:14;animation:ck 4.5s ease-in-out infinite}.ck2{animation-delay:.7s}.ck3{animation-delay:1.4s}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes wig{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@keyframes talk{to{transform:scaleY(.55)}}
+@keyframes ck{0%{stroke-dashoffset:14}20%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:14}}
+@media (prefers-reduced-motion:reduce){
+  .bob,.eye,.ck,.mo,.wig{animation:none!important}
+  .ck{stroke-dasharray:none}.arm-r,.head,.pupil{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="guide" id="guide">
+  <div class="zone">
+    <div class="bubble" id="bubble" role="region" aria-live="polite" aria-label="Sesson virtual guide">
+      <p class="hint">Hi, I'm your Sesson guide. Click me to see how I can help.</p>
+      <div class="menu">
+        <p class="title">How can I help you today?</p>
+        <a class="b gold" data-go="consultationPath">Request consultation</a>
+        <a class="b blue" data-go="servicesPath">Explore services</a>
+        <a class="b line" data-go="capabilityPath">Get our capability statement</a>
+        <button class="x" id="close" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <button class="officer" id="officer" type="button" aria-expanded="false" aria-controls="bubble" aria-label="Sesson virtual guide. Open the help menu.">
+  <svg viewBox="0 0 300 470" aria-hidden="true" focusable="false">
+    <ellipse cx="150" cy="454" rx="84" ry="9" fill="#0B1F3A" opacity=".12"/>
+    <g class="bob">
+      <path class="pnt" d="M112 262 L148 262 L145 436 L114 436 Z"/>
+      <path class="pnt" d="M152 262 L188 262 L186 436 L155 436 Z"/>
+      <rect x="100" y="432" width="48" height="20" rx="9" fill="#14181F"/>
+      <rect x="152" y="432" width="48" height="20" rx="9" fill="#14181F"/>
+
+      <g transform="rotate(-5 73 266)">
+        <rect x="44" y="228" width="58" height="76" rx="5" fill="#fff" stroke="#0B1F3A" stroke-width="1.5"/>
+        <rect x="61" y="222" width="24" height="12" rx="3" fill="#0B1F3A"/>
+        <rect x="64" y="248" width="30" height="5" rx="2.5" fill="#C9D3E0"/>
+        <rect x="64" y="266" width="30" height="5" rx="2.5" fill="#C9D3E0"/>
+        <rect x="64" y="284" width="30" height="5" rx="2.5" fill="#C9D3E0"/>
+        <path class="ck" d="M52 250 l3.5 3.5 l7 -8" fill="none" stroke="#2E9E6B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="ck ck2" d="M52 268 l3.5 3.5 l7 -8" fill="none" stroke="#2E9E6B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="ck ck3" d="M52 286 l3.5 3.5 l7 -8" fill="none" stroke="#2E9E6B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+      <path class="suit" d="M96 294 L101 170 Q103 142 128 138 L172 138 Q197 142 199 170 L204 294 Z"/>
+      <path d="M132 138 L168 138 L150 236 Z" fill="#fff"/>
+      <rect class="sk" x="138" y="112" width="24" height="30" rx="5"/>
+      <polygon points="138,134 152,150 142,158 128,142" fill="#fff" stroke="#C9D3E0"/>
+      <polygon points="162,134 148,150 158,158 172,142" fill="#fff" stroke="#C9D3E0"/>
+      <polygon class="lap" points="112,152 132,138 150,236 128,242"/>
+      <polygon class="lap" points="188,152 168,138 150,236 172,242"/>
+      <polygon points="144,150 156,150 154,160 146,160" fill="#C89B3C"/>
+      <path d="M146 160 L154 160 L159 220 L150 232 L141 220 Z" fill="#C89B3C"/>
+      <circle cx="124" cy="166" r="3.5" fill="#C89B3C"/>
+      <path d="M163 142 Q178 160 184 190" fill="none" stroke="#004E92" stroke-width="3" stroke-linecap="round"/>
+      <rect x="172" y="190" width="24" height="32" rx="3" fill="#fff" stroke="#0B1F3A" stroke-width="1.2"/>
+      <rect x="173" y="191" width="22" height="8" fill="#0B1F3A"/>
+      <circle cx="184" cy="207" r="4.2" fill="#C9D3E0"/>
+      <path d="M177 219 Q184 211 191 219 Z" fill="#C9D3E0"/>
+
+      <circle class="slv" cx="110" cy="158" r="15"/>
+      <line class="slvl" x1="110" y1="158" x2="104" y2="262" stroke-width="28"/>
+      <line x1="104" y1="262" x2="104" y2="270" stroke="#fff" stroke-width="25"/>
+      <circle class="sk" cx="104" cy="282" r="12"/>
+
+      <g class="arm-r"><g class="wig">
+        <circle class="slv" cx="190" cy="158" r="15"/>
+        <line class="slvl" x1="190" y1="158" x2="196" y2="262" stroke-width="28"/>
+        <line x1="196" y1="262" x2="196" y2="270" stroke="#fff" stroke-width="25"/>
+        <g class="skl" stroke-width="4" stroke-linecap="round">
+          <line x1="190" y1="288" x2="190" y2="298"/><line x1="194" y1="290" x2="194" y2="300"/>
+          <line x1="198" y1="290" x2="198" y2="300"/><line x1="202" y1="288" x2="202" y2="297"/>
+        </g>
+        <circle class="sk" cx="196" cy="282" r="12"/>
+      </g></g>
+
+      <g class="head" id="head">
+        <ellipse class="sk" cx="113" cy="84" rx="7" ry="9"/>
+        <ellipse class="sk" cx="187" cy="84" rx="7" ry="9"/>
+        <ellipse cx="150" cy="126" rx="18" ry="5" fill="#C48E66"/>
+        <ellipse class="sk" cx="150" cy="80" rx="36" ry="42"/>
+        <path class="hr" d="M113 80 C108 42 128 28 150 28 C172 28 192 42 187 80 C184 58 172 50 150 49 C128 50 116 58 113 80 Z"/>
+        <path d="M126 63 Q136 57 146 62 M154 62 Q164 57 174 63" fill="none" stroke="#2A1F1A" stroke-width="3.5" stroke-linecap="round"/>
+        <g class="eye"><ellipse cx="136" cy="78" rx="8" ry="9" fill="#fff"/><g class="pupil"><circle cx="136" cy="78" r="4.6" fill="#1B1B1F"/><circle cx="137.6" cy="76.2" r="1.5" fill="#fff"/></g></g>
+        <g class="eye"><ellipse cx="164" cy="78" rx="8" ry="9" fill="#fff"/><g class="pupil"><circle cx="164" cy="78" r="4.6" fill="#1B1B1F"/><circle cx="165.6" cy="76.2" r="1.5" fill="#fff"/></g></g>
+        <path d="M150 82 Q145 94 152 96" fill="none" stroke="#B07F58" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="126" cy="96" r="6" fill="#E79A7A" opacity=".5"/>
+        <circle cx="174" cy="96" r="6" fill="#E79A7A" opacity=".5"/>
+        <path class="mc" d="M135 102 Q150 116 165 102" fill="none" stroke="#8A3B2E" stroke-width="3.5" stroke-linecap="round"/>
+        <path class="mo" d="M137 102 Q150 124 163 102 Z" fill="#7A2E24"/>
+      </g>
+    </g>
+  </svg>
+  </button>
+
+  <div class="sws" role="group" aria-labelledby="swl"><span id="swl">Suit color</span></div>
+</div>
+
+<script>
+/* ---- Edit these three links for your site. When this file is placed in a Wix "Embed HTML"
+   (iframe) element, siteUrl MUST be your full address, e.g. "https://www.sessonstrategic.com". ---- */
+const CONFIG = {
+  siteUrl: "",
+  consultationPath: "/contact",
+  servicesPath: "/services",
+  capabilityPath: "/capability-statement"
+};
+
+const THEMES = [
+  {n:"Navy",         suit:"#0B1F3A", lapel:"#16335C", sleeve:"#102A4D", pants:"#081730"},
+  {n:"Federal blue", suit:"#004E92", lapel:"#0A67B8", sleeve:"#0A5CA8", pants:"#003A6E"},
+  {n:"Charcoal",     suit:"#2B3440", lapel:"#3D4959", sleeve:"#333D4B", pants:"#1F2630"}
+];
+
+const $ = id => document.getElementById(id);
+const guide = $("guide"), btn = $("officer"), head = $("head");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* links */
+const url = p => CONFIG.siteUrl.replace(/\/+$/, "") + p;
+document.querySelectorAll("[data-go]").forEach(a => { a.href = url(CONFIG[a.dataset.go]); a.target = "_top"; });
+
+/* open / close the help menu */
+function setOpen(open, returnFocus) {
+  guide.classList.toggle("open", open);
+  btn.setAttribute("aria-expanded", String(open));
+  if (open) {
+    guide.classList.add("talk");
+    setTimeout(() => guide.classList.remove("talk"), 1400);
+    const first = guide.querySelector(".menu .b");
+    if (first) first.focus();
+  } else if (returnFocus) {
+    btn.focus();
+  }
+}
+btn.addEventListener("click", () => setOpen(!guide.classList.contains("open"), true));
+$("close").addEventListener("click", () => setOpen(false, true));
+document.addEventListener("keydown", e => { if (e.key === "Escape" && guide.classList.contains("open")) setOpen(false, true); });
+
+/* eyes and head follow the pointer */
+const pupils = [...document.querySelectorAll(".pupil")];
+let px = 0, py = 0, raf = 0;
+function look() {
+  raf = 0;
+  pupils.forEach(p => {
+    const r = p.parentNode.getBoundingClientRect();
+    const dx = px - (r.left + r.width / 2), dy = py - (r.top + r.height / 2);
+    const d = Math.hypot(dx, dy) || 1, m = Math.min(d / 90, 1) * 3.4;
+    p.style.transform = "translate(" + (dx / d * m) + "px," + (dy / d * m) + "px)";
+  });
+  const b = btn.getBoundingClientRect();
+  const deg = Math.max(-5, Math.min(5, (px - (b.left + b.width / 2)) / 45));
+  head.style.transform = "rotate(" + deg + "deg)";
+}
+addEventListener("pointermove", e => { px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(look); });
+
+/* one friendly wave on load */
+if (!reduce) {
+  setTimeout(() => { btn.classList.add("waving"); setTimeout(() => btn.classList.remove("waving"), 2600); }, 700);
+}
+
+/* suit color swatches */
+const sws = document.querySelector(".sws");
+THEMES.forEach((t, i) => {
+  const s = document.createElement("button");
+  s.type = "button"; s.className = "sw";
+  s.style.setProperty("--c", t.suit);
+  s.setAttribute("aria-label", t.n + " suit");
+  s.setAttribute("aria-pressed", String(i === 0));
+  s.addEventListener("click", () => {
+    const root = document.documentElement.style;
+    root.setProperty("--suit", t.suit); root.setProperty("--lapel", t.lapel);
+    root.setProperty("--sleeve", t.sleeve); root.setProperty("--pants", t.pants);
+    sws.querySelectorAll(".sw").forEach(o => o.setAttribute("aria-pressed", String(o === s)));
+  });
+  sws.appendChild(s);
+});
+</script>
+</body>
+</html>
